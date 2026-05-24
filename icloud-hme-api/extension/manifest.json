@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "iCloud HME Capture",
+  "version": "1.0.0",
+  "description": "Tangkap sesi iCloud Hide My Email (DSID, Client ID, cookies, subdomain) dan kirim langsung ke panel Admin HME lokal.",
+  "permissions": ["webRequest", "storage", "tabs"],
+  "host_permissions": [
+    "https://*.icloud.com/*",
+    "https://icloud.texaproject.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "iCloud HME Capture",
+    "default_popup": "popup.html"
+  }
+}

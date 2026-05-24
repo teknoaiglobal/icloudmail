@@ -1,0 +1,49 @@
+# =========================================
+# CRITICAL — secret / kredensial. JANGAN commit.
+# =========================================
+accounts.json
+.env
+.env.*
+*.env
+icloud-hme-api/.env
+icloud-hme-api/accounts.json
+code.txt
+
+# =========================================
+# Lokal toolchain (PHP portable, dll)
+# =========================================
+.local-php/
+*.zip
+
+# =========================================
+# Node.js (folder development lama)
+# =========================================
+node_modules/
+icloud-hme-api/node_modules/
+icloud-hme-api/package-lock.json
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# =========================================
+# Editor & OS
+# =========================================
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================================
+# Build / generated
+# =========================================
+# Folder duplikat hasil customize untuk domain produksi
+extension-prod/
+extension-texaproject.zip
+
+# =========================================
+# Sensitive log
+# =========================================
+*.log
+error_log

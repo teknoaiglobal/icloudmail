@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Pengaturan iCloud</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 min-h-screen p-4">
+
+    <div class="max-w-5xl mx-auto bg-white rounded-lg shadow-md p-6 md:p-8">
+        <div class="flex items-center justify-between mb-6 flex-wrap gap-2">
+            <h1 class="text-2xl font-bold text-gray-800">Pengaturan Akun iCloud</h1>
+            <a href="/" class="text-blue-500 hover:underline text-sm font-medium">⬅ Kembali ke Home</a>
+        </div>
+
+        <!-- LOGIN -->
+        <div id="login-section" class="max-w-md mx-auto">
+            <p class="text-sm text-gray-600 mb-6 text-center">Masukkan Access Code untuk membuka pengaturan.</p>
+            <form id="login-form" class="space-y-4">
+                <input type="password" id="access-code" class="block w-full border-gray-300 border rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500 text-center font-mono" placeholder="Access Code" required>
+                <button type="submit" id="btn-login" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded transition duration-200">Masuk</button>
+            </form>
+            <div id="login-message" class="hidden mt-4 p-3 rounded text-sm text-center font-medium"></div>
+        </div>
+
+        <!-- ADMIN PANEL -->
+        <div id="admin-section" class="hidden">
+            <div class="mb-4 p-3 rounded-md bg-blue-50 border border-blue-200 text-sm text-blue-900 flex items-start gap-2">
+                <span class="text-lg leading-none">⚡</span>
+                <div class="flex-1">
+                    <div class="font-semibold">Tip: Pakai Extension untuk auto-capture</div>
+                    <div class="text-xs text-blue-800 mt-1">
+                        Daripada copy-paste cookie manual, install extension <span class="font-mono bg-white px-1 rounded">extension/</span> yang ada di folder proyek
+                        (Chrome/Edge: <span class="font-mono bg-white px-1 rounded">chrome://extensions</span> → Developer mode → Load unpacked).
+                        Login ke iCloud Web, buka HME, klik icon extension, lalu <b>Kirim ke Admin</b>. Akun otomatis muncul / cookie ter-refresh di sini.
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-sm text-gray-600 mb-4">
+                Tambahkan satu atau lebih akun iCloud. Setiap akun punya DSID, cookies, dan IMAP sendiri,
+                dan bisa dipilih dari halaman utama saat membuat / membuka Hide My Email.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- LIST -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-lg font-semibold text-gray-800">Daftar Akun</h2>
+                        <button id="btn-new" class="text-xs bg-blue-500 hover:bg-blue-600 text-white font-semibold py-1 px-3 rounded">+ Baru</button>
+                    </div>
+                    <div id="account-list" class="space-y-2 max-h-[60vh] overflow-y-auto border border-gray-200 rounded p-2 bg-gray-50">
+                        <p class="text-sm text-gray-500 text-center py-4">Belum ada akun.</p>
+                    </div>
+                </div>
+
+                <!-- FORM -->
+                <div class="md:col-span-2">
+                    <h2 id="form-title" class="text-lg font-semibold text-gray-800 mb-3">Tambah Akun Baru</h2>
+                    <form id="admin-form" class="space-y-4">
+                        <input type="hidden" id="account-id" value="">
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Nama Akun (label)</label>
+                            <input type="text" id="acc-name" class="mt-1 block w-full border-gray-300 border rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Contoh: Akun Utama, Akun Cadangan" required>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">DSID</label>
+                                <input type="text" id="acc-dsid" class="mt-1 block w-full border-gray-300 border rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Client ID</label>
+                                <input type="text" id="acc-clientid" class="mt-1 block w-full border-gray-300 border rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" required>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">iCloud Cookies</label>
+                            <textarea id="acc-cookies" rows="4" class="mt-1 block w-full border-gray-300 border rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500 font-mono text-xs" required></textarea>
+                        </div>
+
+                        <div class="border-t pt-4">
+                            <h3 class="text-base font-semibold text-gray-800 mb-2">Konfigurasi IMAP (untuk Inbox)</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700">Email iCloud</label>
+                                    <input type="email" id="acc-email" class="mt-1 block w-full border-gray-300 border rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700">App-Specific Password</label>
+                                    <input type="password" id="acc-app-password" class="mt-1 block w-full border-gray-300 border rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Kosongkan untuk tidak mengubah">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t pt-4">
+                            <label class="block text-sm font-medium text-gray-700">iCloud Subdomain (Opsional)</label>
+                            <input type="text" id="acc-subdomain" class="mt-1 block w-full border-gray-300 border rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" placeholder="default: p188-maildomainws.icloud.com">
+                        </div>
+
+                        <div class="flex gap-2 pt-2">
+                            <button type="submit" id="btn-save" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded transition duration-200">Simpan</button>
+                            <button type="button" id="btn-delete" class="hidden bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded transition duration-200">Hapus</button>
+                            <button type="button" id="btn-reset" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded transition duration-200">Bersihkan</button>
+                        </div>
+                    </form>
+
+                    <div id="message" class="hidden mt-4 p-3 rounded text-sm text-center font-medium"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+DirectoryIndex icloud-hme.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^admin/?$ icloud-hme.php?page=admin [L,QSA]
+    RewriteRule ^api/(.+)$ icloud-hme.php?path=$1 [L,QSA]
+</IfModule>
